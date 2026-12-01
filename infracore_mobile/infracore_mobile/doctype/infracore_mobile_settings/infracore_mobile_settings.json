@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "creation": "2026-12-01 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "default_company",
+  "project_scope",
+  "column_break_1",
+  "auto_submit_work_updates",
+  "require_work_photo",
+  "require_receipt_photo",
+  "max_photos",
+  "section_app",
+  "min_app_version",
+  "apk_download_url"
+ ],
+ "fields": [
+  {
+   "description": "Used when the logged-in user has no Employee record",
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "default": "All open projects of the company",
+   "fieldname": "project_scope",
+   "fieldtype": "Select",
+   "label": "Projects shown in the app",
+   "options": "All open projects of the company\nOnly projects where the user is a member"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_submit_work_updates",
+   "fieldtype": "Check",
+   "label": "Submit work updates automatically"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_work_photo",
+   "fieldtype": "Check",
+   "label": "Require at least one photo on a work update"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_receipt_photo",
+   "fieldtype": "Check",
+   "label": "Require a receipt photo on every expense line"
+  },
+  {
+   "default": "6",
+   "fieldname": "max_photos",
+   "fieldtype": "Int",
+   "label": "Max photos per work update"
+  },
+  {
+   "fieldname": "section_app",
+   "fieldtype": "Section Break",
+   "label": "App Version"
+  },
+  {
+   "description": "Older app builds are asked to update, e.g. 1.0.0",
+   "fieldname": "min_app_version",
+   "fieldtype": "Data",
+   "label": "Minimum App Version"
+  },
+  {
+   "fieldname": "apk_download_url",
+   "fieldtype": "Data",
+   "label": "APK Download Link",
+   "options": "URL"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-01 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Infracore Mobile",
+ "name": "Infracore Mobile Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

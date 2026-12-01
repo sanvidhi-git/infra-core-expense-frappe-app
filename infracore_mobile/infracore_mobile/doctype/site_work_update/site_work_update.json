@@ -1,0 +1,371 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-01 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "posting_date",
+  "shift",
+  "company",
+  "column_break_head",
+  "project",
+  "project_name",
+  "employee",
+  "employee_name",
+  "section_location",
+  "site_location",
+  "equipment_unit",
+  "cost_center",
+  "column_break_loc",
+  "latitude",
+  "longitude",
+  "section_progress",
+  "activity",
+  "quantity",
+  "uom",
+  "column_break_prog",
+  "pipe_size",
+  "soil_type",
+  "section_resources",
+  "start_hour_meter",
+  "end_hour_meter",
+  "machine_hours",
+  "column_break_res",
+  "diesel_litres",
+  "manpower",
+  "section_remarks",
+  "work_done",
+  "hindrances",
+  "section_photos",
+  "photos",
+  "section_meta",
+  "source",
+  "mobile_client_ref",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "SWU-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "SWU-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "default": "Day",
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "Day\nNight"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project / Work Order",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "project.project_name",
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "label": "Project Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Reported By (Employee)",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_location",
+   "fieldtype": "Section Break",
+   "label": "Site"
+  },
+  {
+   "description": "Location text from site, e.g. crossing name or chainage",
+   "fieldname": "site_location",
+   "fieldtype": "Data",
+   "label": "Site / Chainage"
+  },
+  {
+   "fieldname": "equipment_unit",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Machine / Equipment",
+   "options": "Equipment Unit"
+  },
+  {
+   "fetch_from": "equipment_unit.default_cost_center",
+   "fetch_if_empty": 1,
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_loc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_progress",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Activity",
+   "options": "Pilot Drilling\nReaming\nPullback\nPit Excavation\nTrenching\nDuct / Pipe Laying\nCable Pulling\nRestoration\nSurvey\nMobilisation\nDemobilisation\nIdle / Breakdown\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity Done",
+   "non_negative": 1
+  },
+  {
+   "default": "Meter",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_prog",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "e.g. 110 mm HDPE, 2 x 40 mm",
+   "fieldname": "pipe_size",
+   "fieldtype": "Data",
+   "label": "Pipe / Duct Size"
+  },
+  {
+   "fieldname": "soil_type",
+   "fieldtype": "Select",
+   "label": "Soil Type",
+   "options": "\nSoft Soil\nHard Soil\nMurum\nRock\nMixed\nNot Applicable"
+  },
+  {
+   "fieldname": "section_resources",
+   "fieldtype": "Section Break",
+   "label": "Machine and Resources"
+  },
+  {
+   "fieldname": "start_hour_meter",
+   "fieldtype": "Float",
+   "label": "Start Hour Meter",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "end_hour_meter",
+   "fieldtype": "Float",
+   "label": "End Hour Meter",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "machine_hours",
+   "fieldtype": "Float",
+   "label": "Machine Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_res",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "diesel_litres",
+   "fieldtype": "Float",
+   "label": "Diesel Used (Litres)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "manpower",
+   "fieldtype": "Int",
+   "label": "Manpower on Site",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "section_remarks",
+   "fieldtype": "Section Break",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "work_done",
+   "fieldtype": "Small Text",
+   "label": "Work Done"
+  },
+  {
+   "fieldname": "hindrances",
+   "fieldtype": "Small Text",
+   "label": "Hindrances / Issues"
+  },
+  {
+   "fieldname": "section_photos",
+   "fieldtype": "Section Break",
+   "label": "Photos"
+  },
+  {
+   "fieldname": "photos",
+   "fieldtype": "Table",
+   "label": "Photos",
+   "options": "Site Work Update Photo"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_meta",
+   "fieldtype": "Section Break",
+   "label": "More Info"
+  },
+  {
+   "default": "Desk",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "no_copy": 1,
+   "options": "Desk\nMobile App",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mobile_client_ref",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Mobile Client Reference",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Site Work Update",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-01 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Infracore Mobile",
+ "name": "Site Work Update",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Employee",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "project,project_name,employee_name,posting_date",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_name",
+ "track_changes": 1
+}
